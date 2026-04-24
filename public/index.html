@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MuduguduConnect — Hire Locally. Get It Done Fast.</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast"><span id="toast-icon">✓</span><span id="toast-msg"></span></div>
+
+  <!-- ══════════════ NAV ══════════════ -->
+  <nav id="nav">
+    <div class="logo" onclick="goPage('home')">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="4" r="2.5" fill="#3B6D11" />
+          <circle cx="30" cy="7" r="2" fill="#3B6D11" />
+          <circle cx="36" cy="15" r="2.5" fill="#3B6D11" />
+          <circle cx="36" cy="25" r="2" fill="#3B6D11" />
+          <circle cx="30" cy="33" r="2.5" fill="#3B6D11" />
+          <circle cx="20" cy="36" r="2" fill="#3B6D11" />
+          <circle cx="10" cy="33" r="2.5" fill="#3B6D11" />
+          <circle cx="4" cy="25" r="2" fill="#3B6D11" />
+          <circle cx="4" cy="15" r="2.5" fill="#3B6D11" />
+          <circle cx="10" cy="7" r="2" fill="#3B6D11" />
+          <circle cx="20" cy="2" r="1.2" fill="#639922" />
+          <circle cx="33" cy="10" r="1.2" fill="#639922" />
+          <circle cx="38" cy="20" r="1.2" fill="#639922" />
+          <circle cx="33" cy="30" r="1.2" fill="#639922" />
+          <circle cx="20" cy="38" r="1.2" fill="#639922" />
+          <circle cx="7" cy="30" r="1.2" fill="#639922" />
+          <circle cx="2" cy="20" r="1.2" fill="#639922" />
+          <circle cx="7" cy="10" r="1.2" fill="#639922" />
+        </svg>
+      </div>
+      <span class="logo-text">mudugud<span>u</span>connect</span>
+    </div>
+    <button class="emerg-btn" onclick="openEmergency()"><i data-lucide="siren"></i> <span>Find Now</span></button>
+    <button class="hbg" id="hbg" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-links" id="navLinks">
+    <div class="nav-group">
+      <button class="nb" onclick="goPage('home');closeMenu()">Home</button>
+      <button class="nb" onclick="goPage('browse');closeMenu()">Find Workers</button>
+      <button class="nb" onclick="goPage('districts');closeMenu()">Districts</button>
+    </div>
+    <div class="nav-auth">
+      <button class="nb" onclick="goDashboard();closeMenu()" id="navDashboard" style="display:none">Dashboard</button>
+      <button class="nb" onclick="goPage('admin');closeMenu()" id="navAdmin" style="display:none">Admin</button>
+      <button class="nb" onclick="goPage('register-worker');closeMenu()" id="navRegWorker">Become a Worker</button>
+      <button class="lang-btn" onclick="cycleLang()" id="langBtn">EN</button>
+      <button class="nb out" onclick="openAuth('login');closeMenu()" id="navLogin">Login</button>
+      <button class="nb pri" onclick="openAuth('signup');closeMenu()" id="navSignup">Sign up</button>
+      <button class="nb" onclick="logout()" id="navLogout" style="display:none">Logout</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ HOME ══════════════ -->
+  <div class="pg on" id="pg-home">
+    <div class="ticker-wrap">
+      <div class="ticker-inner" id="ticker"></div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-flag" id="heroFlag">&#127479;&#127484; Rwanda's Premier Professional Platform</div>
+      <h1 id="heroTitle">Find trusted <em>local workers.</em><br>Get help fast.</h1>
+      <p class="hero-sub" id="heroSub">Connect with verified cleaners, babysitters, guards, cooks, drivers and more in
+        your neighborhood in Kigali.</p>
+
+      <div class="srch">
+        <div class="srch-field">
+          <label id="lblJob">Job type</label>
+          <select id="srchJob">
+            <option value="">All professions</option>
+          </select>
+        </div>
+        <div class="srch-divider"></div>
+        <div class="srch-field">
+          <label id="lblLoc">Neighborhood</label>
+          <select id="srchLoc">
+            <option value="">All districts</option>
+          </select>
+        </div>
+        <div class="srch-divider"></div>
+        <div class="srch-field">
+          <label id="lblAvail">Availability</label>
+          <select id="srchAvail">
+            <option value="">Any</option>
+            <option value="Available Now">Available Now</option>
+            <option value="Available This Week">This Week</option>
+          </select>
+        </div>
+        <button class="srch-btn" onclick="doSearch()"><i data-lucide="search"></i> <span
+            id="srchLabel">Search</span></button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hs"><span class="hs-n" id="statWorkers">0</span><span class="hs-l" id="statWLabel">Workers
+            registered</span></div>
+        <div class="hs"><span class="hs-n">18</span><span class="hs-l" id="statDLabel">Districts covered</span></div>
+        <div class="hs"><span class="hs-n">4.8★</span><span class="hs-l" id="statRLabel">Average rating</span></div>
+        <div class="hs"><span class="hs-n" id="statJobs">0</span><span class="hs-l" id="statJLabel">Connections
+            made</span></div>
+      </div>
+    </div>
+
+    <div class="trust-bar">
+      <div class="trust-item">
+        <div class="trust-icon"><i data-lucide="badge-check"></i></div><span id="t1">Verified workers</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i data-lucide="star" style="fill:currentColor"></i></div><span id="t2">Authentic
+          reviews</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i data-lucide="smartphone"></i></div><span id="t3">Direct WhatsApp contact</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i data-lucide="shield-check"></i></div><span id="t4">Trust score system</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i data-lucide="zap" style="fill:currentColor"></i></div><span id="t5">Fast
+          hiring</span>
+      </div>
+    </div>
+
+    <div class="sec" style="padding-bottom:0">
+      <div class="match-banner">
+        <div class="mb-ico" style="color:white"><i data-lucide="bot" style="width:1.2em;height:1.2em"></i></div>
+        <div class="mb-body">
+          <div class="mb-title" id="mbTitle">Smart Match — Try the chatbot</div>
+          <div class="mb-sub" id="mbSub">Type naturally: "I need a cleaner in Kimihurura available now" and we'll find
+            the right match instantly.</div>
+        </div>
+        <button class="mb-btn" onclick="openChat()" id="mbBtn">Try it →</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-hd">
+        <h2 id="catTitle">Explore by job type</h2>
+        <p id="catSub">Click a category to filter profiles</p>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+
+    <div class="sec" style="padding-top:0">
+      <div class="sec-hd sec-hd-row">
+        <div>
+          <h2 id="featTitle">Featured workers</h2>
+          <p id="featSub">Top-rated this week</p>
+        </div>
+        <button class="nb out" onclick="goPage('browse')" id="featAll">See all →</button>
+      </div>
+      <div class="wgrid" id="featGrid"></div>
+    </div>
+
+    <div class="how-bg">
+      <div style="max-width:1120px;margin:0 auto">
+        <div class="sec-hd" style="text-align:center">
+          <h2 id="howTitle">How it works</h2>
+          <p id="howSub">Finding the right worker has never been simpler</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-ico" style="color:white"><i data-lucide="search" style="width:1.2em;height:1.2em"></i></div>
+          <h3 id="s1h">Search</h3>
+          <p id="s1p">Filter by job type, district and availability to find the perfect profile.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-ico" style="color:white"><i data-lucide="user-check" style="width:1.2em;height:1.2em"></i>
+          </div>
+          <h3 id="s2h">Review</h3>
+          <p id="s2p">Read reviews, check skills and the worker's trust score.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-ico" style="color:white"><i data-lucide="message-circle"
+              style="width:1.2em;height:1.2em"></i></div>
+          <h3 id="s3h">Contact</h3>
+          <p id="s3p">Connect directly via WhatsApp with a single tap.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-ico" style="color:white"><i data-lucide="star"
+              style="width:1.2em;height:1.2em;fill:currentColor"></i></div>
+          <h3 id="s4h">Rate</h3>
+          <p id="s4p">Leave a review to help the community after the job.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec premium-sec">
+      <div class="sec-hd" style="text-align:center">
+        <h2 id="premTitle">Stand out with Premium</h2>
+        <p id="premSub">Boost your visibility and get hired faster</p>
+      </div>
+      <div class="premium-grid">
+        <div class="premium-card">
+          <div class="premium-ico"><i data-lucide="rocket"></i></div>
+          <strong>Boost Profile</strong>
+          <p>Appear at the top of search results for 7 days.</p>
+          <button class="btn-p btn-pri" onclick="toast('Premium billing is the next step to connect.')">5,000 RWF /
+            week</button>
+        </div>
+        <div class="premium-card premium-card-featured">
+          <div class="premium-badge">Popular</div>
+          <div class="premium-ico"><i data-lucide="award"></i></div>
+          <strong>Top Worker Badge</strong>
+          <p>Get a premium badge plus homepage placement.</p>
+          <button class="btn-p btn-pri" onclick="toast('Premium billing is the next step to connect.')">15,000 RWF /
+            month</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ BROWSE ══════════════ -->
+  <div class="pg" id="pg-browse">
+    <div class="sec">
+      <div class="sec-hd sec-hd-row">
+        <div>
+          <h2 id="browseH">All workers</h2>
+          <p id="browseCount">Loading…</p>
+          <p id="browseModeHint" style="color:var(--ink3)">Find local workers in your district or nearby districts.</p>
+        </div>
+      </div>
+      <div class="fbar" id="filterBar">
+        <button class="fchip on" onclick="filterBy('',this)">All</button>
+        <button class="fchip avail-chip" onclick="filterAvail(this)" id="availChip"><i data-lucide="check-circle-2"></i>
+          Available Now</button>
+        <div class="sort-wrap">
+          <span>District:</span>
+          <select id="browseLoc" onchange="setBrowseLocation(this.value)">
+            <option value="">All districts</option>
+          </select>
+        </div>
+        <button class="fchip" onclick="toggleNearbyFilter(this)" id="nearbyChip"><i data-lucide="map-pin"></i> Find by
+          nearby areas</button>
+        <div class="sort-wrap" id="browseSortWrap">
+          <span>Sort:</span>
+          <select id="sortSelect" onchange="applySort()">
+            <option value="rating">Top rated</option>
+            <option value="reviews">Most reviews</option>
+            <option value="rate_asc">Price ↑</option>
+            <option value="rate_desc">Price ↓</option>
+          </select>
+        </div>
+      </div>
+      <div class="wgrid" id="browseGrid"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ PROFILE ══════════════ -->
+  <div class="pg" id="pg-profile">
+    <div class="sec">
+      <button class="back-btn" onclick="goBack()">← Back to results</button>
+      <div id="profContent"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ DISTRICTS ══════════════ -->
+  <div class="pg" id="pg-districts">
+    <div class="sec">
+      <div class="sec-hd">
+        <h2 id="distH">Explore by district</h2>
+        <p id="distSub" style="color:var(--ink3)">Click a neighborhood to see available workers</p>
+      </div>
+    </div>
+    <div class="district-grid" id="districtGrid"></div>
+  </div>
+
+  <!-- ══════════════ EMPLOYER DASHBOARD ══════════════ -->
+  <div class="pg" id="pg-dashboard-employer">
+    <div class="dash-container">
+      <aside class="dash-sidebar">
+        <button class="dash-nav-btn act" onclick="goPage('dashboard-employer')"><i data-lucide="layout-dashboard"></i>
+          <span>Overview</span></button>
+        <button class="dash-nav-btn" onclick="goPage('dashboard-employer')"><i data-lucide="calendar"></i> <span>My
+            Bookings</span></button>
+        <button class="dash-nav-btn" onclick="goPage('browse')"><i data-lucide="users"></i>
+          <span>Professionals</span></button>
+        <button class="dash-nav-btn"><i data-lucide="star"></i> <span>My Reviews</span></button>
+        <button class="dash-nav-btn" onclick="logout()" style="margin-top:auto;color:var(--err)"><i
+            data-lucide="log-out"></i> <span>Logout</span></button>
+      </aside>
+      <main class="dash-main">
+        <div class="dash-grid">
+          <div class="dash-card">
+            <div class="dash-stat-h"><i data-lucide="activity"></i> Active Bookings</div>
+            <div class="dash-stat-v" id="emp-stat-active">0</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-stat-h"><i data-lucide="award"></i> Verified Hires</div>
+            <div class="dash-stat-v">0</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-stat-h"><i data-lucide="credit-card"></i> Total Spent</div>
+            <div class="dash-stat-v">0<span style="font-size:1rem;color:var(--ink3);margin-left:4px">RWF</span></div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3 style="margin-bottom:20px">Recent Bookings</h3>
+          <div class="booking-list" id="employer-booking-list">
+            <div style="text-align:center;padding:40px;color:var(--ink3)">No active bookings found.</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ══════════════ WORKER DASHBOARD ══════════════ -->
+  <div class="pg" id="pg-dashboard-worker">
+    <div class="dash-container">
+      <aside class="dash-sidebar">
+        <button class="dash-nav-btn act" onclick="goPage('dashboard-worker')"><i data-lucide="user"></i> <span>My
+            Profile</span></button>
+        <button class="dash-nav-btn" onclick="goPage('dashboard-worker')"><i data-lucide="briefcase"></i>
+          <span>Jobs</span></button>
+        <button class="dash-nav-btn"><i data-lucide="shield-check"></i> <span>Verification</span></button>
+        <button class="dash-nav-btn" onclick="logout()" style="margin-top:auto;color:var(--err)"><i
+            data-lucide="log-out"></i> <span>Logout</span></button>
+      </aside>
+      <main class="dash-main">
+        <div class="dash-grid" style="grid-template-columns:1fr 2fr">
+          <div class="dash-card dash-card-glass" style="text-align:center">
+            <div class="trust-ring" id="worker-trust-ring"><span>85</span></div>
+            <div class="dash-stat-h" style="justify-content:center">Trust Score</div>
+            <p style="font-size:0.8rem;color:var(--ink3)">Complete KYC to reach 100</p>
+          </div>
+          <div class="dash-grid" style="grid-template-columns:1fr 1fr">
+            <div class="dash-card">
+              <div class="dash-stat-h"><i data-lucide="eye"></i> Profile Views</div>
+              <div class="dash-stat-v">124</div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-stat-h"><i data-lucide="check-circle"></i> Completed</div>
+              <div class="dash-stat-v">12</div>
+            </div>
+            <div class="dash-card" style="grid-column:span 2">
+              <div class="dash-stat-h"><i data-lucide="trending-up"></i> Total Earnings</div>
+              <div class="dash-stat-v">85,000<span style="font-size:1rem;color:var(--ink3);margin-left:4px">RWF</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3 style="margin-bottom:20px">Incoming Jobs</h3>
+          <div class="booking-list" id="worker-booking-list">
+            <div style="text-align:center;padding:40px;color:var(--ink3)">Awaiting new job requests...</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ══════════════ ADMIN DASHBOARD ══════════════ -->
+  <div class="pg" id="pg-admin">
+    <div class="dash-container">
+      <aside class="dash-sidebar">
+        <button class="dash-nav-btn act" onclick="goPage('admin')"><i data-lucide="shield"></i>
+          <span>Overview</span></button>
+        <button class="dash-nav-btn" onclick="window.admin.renderVerifications()"><i data-lucide="user-check"></i>
+          <span>Verifications</span></button>
+        <button class="dash-nav-btn" onclick="window.admin.renderUsers()"><i data-lucide="users"></i>
+          <span>Users</span></button>
+        <button class="dash-nav-btn" onclick="window.admin.renderReports()"><i data-lucide="alert-triangle"></i>
+          <span>Reports</span></button>
+        <button class="dash-nav-btn" onclick="logout()" style="margin-top:auto;color:var(--err)"><i
+            data-lucide="log-out"></i> <span>Logout</span></button>
+      </aside>
+      <main class="dash-main">
+        <div class="dash-grid" style="grid-template-columns: repeat(4, 1fr)">
+          <div class="dash-card">
+            <div class="dash-stat-h"><i data-lucide="users"></i> Users</div>
+            <div class="dash-stat-v" id="adm-stat-users">0</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-stat-h"><i data-lucide="hard-hat"></i> Workers</div>
+            <div class="dash-stat-v" id="adm-stat-workers">0</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-stat-h"><i data-lucide="calendar"></i> Bookings</div>
+            <div class="dash-stat-v" id="adm-stat-bookings">0</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-stat-h"><i data-lucide="dollar-sign"></i> Revenue</div>
+            <div class="dash-stat-v" id="adm-stat-rev">0</div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+            <h3>Pending Verifications</h3>
+            <button class="vbtn" onclick="window.admin.renderVerifications()">View All →</button>
+          </div>
+          <div class="booking-list" id="admin-verify-list">
+            <div style="text-align:center;padding:40px;color:var(--ink3)">All clear! No pending verifications.</div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <h3>System Activity</h3>
+          <div id="admin-log-list" style="margin-top:15px">
+            <p style="color:var(--ink3);font-size:0.9rem">Monitoring system status...</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ══════════════ ADMIN PANEL ══════════════ -->
+  <div class="pg" id="pg-admin-panel"></div>
+
+  <!-- ══════════════ REGISTER WORKER ══════════════ -->
+  <div class="pg" id="pg-register-worker">
+    <div class="reg-wrap">
+      <div class="reg-card">
+        <h2 id="rwTitle">Create my worker profile</h2>
+        <p id="rwSub">Fill in your details to appear in employer searches.</p>
+
+        <div class="prog-card">
+          <div class="prog-hd"><span id="rwProgLabel">Profile completeness</span><span id="progPct">0%</span></div>
+          <div class="prog-track">
+            <div class="prog-fill" id="progFill" style="width:0%"></div>
+          </div>
+          <div class="prog-tips" id="progTips"></div>
+        </div>
+
+        <div class="form-sec">Personal information</div>
+        <div class="frow">
+          <div class="fg"><label>Full name *</label><input type="text" id="rw-name" placeholder="e.g. Marie Uwimana"
+              oninput="updateProgress()"></div>
+          <div class="fg"><label>Phone / WhatsApp *</label><input type="text" id="rw-phone"
+              placeholder="e.g. 0780 000 000" oninput="updateProgress()"></div>
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>Job type *</label>
+            <select id="rw-job" onchange="updateProgress()">
+              <option value="">Select</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Neighborhood *</label>
+            <select id="rw-location" onchange="updateProgress()">
+              <option value="">Select</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Description *</label>
+          <textarea id="rw-bio" placeholder="Describe your experience, skills and what makes you stand out…"
+            oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="fg">
+          <label>Profile photo</label>
+          <input type="file" id="rw-photo" class="file-input-hidden" accept=".jpg,.jpeg,.png,.webp"
+            onchange="handlePhotoChange(event)">
+          <label for="rw-photo" class="photo-upload-card">
+            <div class="photo-upload-preview" id="rw-photo-preview">
+              <i data-lucide="image-plus"></i>
+            </div>
+            <div class="photo-upload-copy">
+              <strong>Choose a profile photo</strong>
+              <span id="rw-photo-name">No file selected yet</span>
+              <small>JPG, PNG, or WEBP up to 5MB</small>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-sec">Professional Details & KYC</div>
+        <div class="frow">
+          <div class="fg"><label>Years of experience</label><input type="number" id="rw-exp" placeholder="e.g. 3"
+              min="0" max="50" oninput="updateProgress()"></div>
+          <div class="fg"><label>Daily rate (RWF)</label><input type="number" id="rw-rate" placeholder="e.g. 5000"
+              min="0" oninput="updateProgress()"></div>
+        </div>
+
+        <div class="fg">
+          <label>Skills</label>
+          <div class="tag-input-wrap" id="tagWrap" onclick="document.getElementById('tagInput').focus()">
+            <input type="text" id="tagInput" class="tag-inp-input" placeholder="Type a skill and press Enter…"
+              onkeydown="handleTag(event)">
+          </div>
+        </div>
+        <div class="fg">
+          <label>Availability</label>
+          <select id="rw-avail">
+            <option value="Available Now">Available Now</option>
+            <option value="Available This Week">Available This Week</option>
+            <option value="Booked">Currently Booked</option>
+          </select>
+        </div>
+
+        <div class="ferr" id="rw-err"></div>
+        <button class="btn-p btn-pri"
+          style="margin-top:22px;width:100%;justify-content:center;font-size:.95rem;padding:13px"
+          onclick="submitProfile()">
+          ✓ Publish Profile & Await Verification
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODALS ══════════════ -->
+
+  <!-- AUTH -->
+  <div class="overlay" id="authOverlay">
+    <div class="modal">
+      <button class="mcl" onclick="closeOverlay('authOverlay')"><i data-lucide="x"></i></button>
+      <h2 id="authTitle">Login</h2>
+      <p id="authSub">Access your MuduguduConnect account</p>
+      <div class="role-tog" id="roleTog" style="display:none">
+        <button class="rb on" id="rbEmp" onclick="setRole('employer')"><i data-lucide="home"></i> Employer</button>
+        <button class="rb" id="rbWrk" onclick="setRole('worker')"><i data-lucide="hard-hat"></i> Worker</button>
+      </div>
+      <div class="fg" id="nameGrp" style="display:none"><label>Full name</label><input type="text" id="aName"
+          placeholder="Your name"></div>
+      <div class="fg" id="locGrp" style="display:none">
+        <label>Your district</label>
+        <select id="aLocation">
+          <option value="">Select district</option>
+        </select>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" id="aEmail" placeholder="you@example.com"></div>
+      <div class="fg"><label>Password</label><input type="password" id="aPass" placeholder="••••••••"></div>
+      <div class="ferr2" id="aErr"></div>
+      <button class="btn-p btn-pri" style="width:100%;justify-content:center;margin-top:4px" onclick="submitAuth()"
+        id="aBtn">Login</button>
+      <div class="msw" id="aSw">No account? <a onclick="switchToSignup()">Sign up free</a></div>
+      <div id="verifyStep" style="display:none">
+        <div class="verify-box">
+          <p id="verifyMsg">Enter the 6-digit code sent to your email</p>
+          <div class="code-inputs">
+            <input type="text" maxlength="1" oninput="moveCode(this,0)" id="c0">
+            <input type="text" maxlength="1" oninput="moveCode(this,1)" id="c1">
+            <input type="text" maxlength="1" oninput="moveCode(this,2)" id="c2">
+            <input type="text" maxlength="1" oninput="moveCode(this,3)" id="c3">
+            <input type="text" maxlength="1" oninput="moveCode(this,4)" id="c4">
+            <input type="text" maxlength="1" oninput="moveCode(this,5)" id="c5">
+          </div>
+        </div>
+        <button class="btn-p btn-pri" style="width:100%;justify-content:center" onclick="submitVerify()"><i
+            data-lucide="check"></i> Verify Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT/BOOKING -->
+  <div class="overlay" id="contactOverlay">
+    <div class="modal">
+      <button class="mcl" onclick="closeOverlay('contactOverlay')"><i data-lucide="x"></i></button>
+      <h2>Book Appointment</h2>
+      <p id="contactHd">Schedule a session with your chosen worker</p>
+      <div class="msg-thread" id="msgThread"></div>
+      <div class="fg"><label>Preferred Date</label><input type="date" id="cDate"></div>
+      <div class="fg"><label>Time Slot</label>
+        <select id="cTime">
+          <option>Morning (8AM - 12PM)</option>
+          <option>Afternoon (1PM - 5PM)</option>
+          <option>Evening (6PM - 9PM)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Briefly describe your needs</label><textarea id="cMsg" style="min-height:75px"></textarea>
+      </div>
+      <div style="display:flex;gap:9px">
+        <button class="btn-p btn-pri" style="flex:1;justify-content:center" onclick="sendMsg()">Confirm Booking</button>
+        <button class="btn-p btn-wa" style="flex:1;justify-content:center" onclick="sendWhatsApp()"><i
+            data-lucide="message-circle"></i> WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW -->
+  <div class="overlay" id="reviewOverlay">
+    <div class="modal">
+      <button class="mcl" onclick="closeOverlay('reviewOverlay')"><i data-lucide="x"></i></button>
+      <h2>Leave a review</h2>
+      <p>Your review helps employers choose with confidence.</p>
+      <div style="text-align:center;margin-bottom:18px">
+        <button class="star-btn" data-s="1" onclick="setStar(1)">★</button>
+        <button class="star-btn" data-s="2" onclick="setStar(2)">★</button>
+        <button class="star-btn" data-s="3" onclick="setStar(3)">★</button>
+        <button class="star-btn" data-s="4" onclick="setStar(4)">★</button>
+        <button class="star-btn" data-s="5" onclick="setStar(5)">★</button>
+      </div>
+      <div class="fg"><label>Your name</label><input type="text" id="rName" placeholder="Marie U."></div>
+      <div class="fg"><label>Review</label><textarea id="rText"
+          placeholder="Very satisfied with the service..."></textarea></div>
+      <button class="btn-p btn-pri" style="width:100%;justify-content:center" onclick="submitReview()">Submit
+        Review</button>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="overlay" id="reportOverlay">
+    <div class="modal">
+      <button class="mcl" onclick="closeOverlay('reportOverlay')"><i data-lucide="x"></i></button>
+      <h2>Report profile</h2>
+      <p>Something wrong? Let us know.</p>
+      <div class="report-opts">
+        <label class="rep-opt"><input type="radio" name="repReason" value="Scam"> <span>Suspicious / Scam</span></label>
+        <label class="rep-opt"><input type="radio" name="repReason" value="Inappropriate behavior"> <span>Unprofessional
+            behavior</span></label>
+        <label class="rep-opt"><input type="radio" name="repReason" value="Fake profile"> <span>Fake profile /
+            credentials</span></label>
+      </div>
+      <button class="btn-p btn-red" style="width:100%;justify-content:center" onclick="submitReport()">Submit
+        Report</button>
+    </div>
+  </div>
+
+  <!-- CHATBOT -->
+  <button class="chat-fab" id="chatFab" onclick="openChat()"><i data-lucide="bot"></i></button>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-hd">
+      <div class="chat-hd-ico"><i data-lucide="bot"></i></div>
+      <div class="chat-hd-info"><strong>Smart Match</strong><span>AI Assistant</span></div>
+      <button class="chat-close" onclick="closeChat()"><i data-lucide="x"></i></button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg bot">Hi! I'm your AI assistant. Tell me what kind of worker you need and in which
+        neighborhood.</div>
+    </div>
+    <div class="chat-results" id="chatResults"></div>
+    <div class="chat-foot">
+      <input type="text" class="chat-input" id="chatInput" placeholder="I need a cleaner in Kacyiru..."
+        onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()"><i data-lucide="send"></i></button>
+    </div>
+  </div>
+
+  <!-- EMERGENCY -->
+  <div class="overlay" id="emergencyOverlay">
+    <div class="emerg-overlay-inner">
+      <button class="mcl" onclick="closeOverlay('emergencyOverlay')"><i data-lucide="x"></i></button>
+      <div class="emerg-hd">
+        <div class="emerg-hd-ico"><i data-lucide="zap"></i></div>
+        <div>
+          <h2>Instant Search</h2>
+          <p>Find available workers online now</p>
+        </div>
+      </div>
+      <div class="fg">
+        <label>What are you looking for?</label>
+        <select id="emergJob" onchange="loadEmergency()">
+          <option value="">All professions</option>
+        </select>
+      </div>
+      <div id="emergGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="4" r="2.5" fill="#9FE1CB" />
+              <circle cx="30" cy="7" r="2" fill="#9FE1CB" />
+              <circle cx="36" cy="15" r="2.5" fill="#9FE1CB" />
+              <circle cx="36" cy="25" r="2" fill="#9FE1CB" />
+              <circle cx="30" cy="33" r="2.5" fill="#9FE1CB" />
+              <circle cx="20" cy="36" r="2" fill="#9FE1CB" />
+              <circle cx="10" cy="33" r="2.5" fill="#9FE1CB" />
+              <circle cx="4" cy="25" r="2" fill="#9FE1CB" />
+              <circle cx="4" cy="15" r="2.5" fill="#9FE1CB" />
+              <circle cx="10" cy="7" r="2" fill="#9FE1CB" />
+            </svg>
+            mudugud<span>u</span>connect
+          </div>
+          <p class="footer-desc">The trusted marketplace for local worker services in Kigali, Rwanda.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a onclick="goPage('browse')">Find Workers</a>
+          <a onclick="goPage('districts')">Districts</a>
+          <a onclick="goPage('register-worker')">Become a Worker</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a onclick="toast('Help Center coming soon!')">Help Center</a>
+          <a onclick="toast('Safety Tips coming soon!')">Safety Tips</a>
+          <a onclick="openAuth('login')">My Account</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2025 MuduguduConnect. Built with trust in Kigali.</div>
+        <div style="display:flex;gap:16px"><a>Privacy</a><a>Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
