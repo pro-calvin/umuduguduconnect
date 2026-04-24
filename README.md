@@ -85,3 +85,4 @@ MuduguduConnect uses a curated professional palette:
 - **Primary**: Green shades (`#3B6D11` to `#52A873`) reflecting the brand identity.
 - **Typography**: DM Sans for body, DM Serif Display for headlines.
 - **Aesthetics**: Glassmorphism, subtle micro-animations, and high-contrast typography.
+# umuduguduconnect
